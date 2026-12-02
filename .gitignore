@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+*.log
+build/
+dist/
+captures/
+.env
+.env.*
+!.env.example
+pages/screen_recorder copy.py
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+*.sqlite3-journal
+moonpixel.lock
