@@ -1,38 +1,30 @@
 <p align="center">
-  <img src="assets/moonshot.svg" width="104" height="104" alt="Логотип MoonShot">
+  <img src="assets/moonshot.svg" width="104" height="104" alt="MoonShot logo">
 </p>
 
 <h1 align="center">MoonShot</h1>
-<p align="center">Скриншоты, запись экрана и монтаж клипов на Windows</p>
-<p align="center"><strong>Версия 1.1.0</strong> · Windows x64 · EN / RU / FR</p>
+<p align="center">Screenshots, screen recording, instant replay, and clip editing for Windows.</p>
+<p align="center"><strong>v1.1.0</strong> · Windows x64 · English / Русский / Français</p>
 
-[Возможности](#возможности) · [Запуск](#запуск-из-исходников) ·
-[Горячие клавиши и монтаж](#звук-повторы-и-монтаж) ·
-[Сборка](#сборка-для-windows-x64) · [История версий](CHANGELOG.md)
+[Features](#features) · [Run from source](#run-from-source) · [Shortcuts](#keyboard-shortcuts) ·
+[Recording and editing](#recording-and-editing) · [Build](#build-for-windows-x64) · [Changelog](CHANGELOG.md)
 
-## Возможности
+## Features
 
-- Быстрый редактор для рисования, текста, стикеров, слоёв, размытия, пикселизации
-  и непрозрачных масок. MoonShot Studio позволяет обрезать, масштабировать и
-  корректировать цвет изображений.
-- Запись MP4 с настройками FPS, качества и видимости курсора. Звук рабочего
-  стола захватывается через WASAPI loopback, микрофон через DirectShow. Можно
-  выбрать устройства, настроить громкость каждого источника и записать их вместе.
-- Буфер повтора сохраняет последние секунды или минуты по горячей клавише.
-  Встроенный видеоредактор позволяет выбрать, разрезать и переставить фрагменты
-  одного видео, затем экспортировать их в MP4 со звуком или без него.
-- История скриншотов, видео и GIF с поиском, фильтрами, сортировкой, избранным,
-  сеткой и списком. Из истории можно открыть файл, скопировать его, переименовать,
-  экспортировать копию или удалить с подтверждением. Скриншот можно открыть в
-  Studio или закрепить поверх окон.
-- Десять тем, собственный акцент, светлое, тёмное и системное оформление.
-  Английский, русский и французский интерфейс можно менять на ходу.
-- Пипетка с палитрой, системный трей, автозапуск Windows и настраиваемые
-  глобальные сочетания клавиш.
+| Tool | What you can do |
+|---|---|
+| **Screen capture** | Capture a region, a window, or a display. Annotate with text, shapes, stickers, blur, pixelation, and solid redaction masks. |
+| **Screen recorder** | Record MP4 with adjustable frame rate, quality, and cursor visibility. Mix desktop audio and microphone input with separate device and volume controls. |
+| **Instant replay** | Keep a rolling buffer and save the last few seconds or minutes as a separate clip with a global shortcut. |
+| **Video editor** | Preview, trim, split, and reorder sections of a video. Export a new MP4 with or without sound. |
+| **Capture history** | Search, filter, and favorite screenshots, videos, and GIFs. Preview captures, manage files, or pin an image above other windows. |
+| **MoonShot Studio** | Crop, resize, and adjust images. Use the color picker to sample colors and save them to a palette. |
 
-## Запуск из исходников
+MoonShot includes ten themes, a custom accent color, and light, dark, and system modes. You can switch between English, Russian, and French while the app is running. It also supports Windows startup, a system tray menu, and customizable global shortcuts.
 
-Понадобятся Windows и 64-битный Python 3.12. Из корня проекта в PowerShell:
+## Run from source
+
+Use 64-bit Python 3.12 on Windows. From the project folder in PowerShell, run the following commands.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -40,51 +32,39 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe app.py
 ```
 
-Для старта в трее передайте `--tray`. Если трей недоступен, приложение откроет окно.
-Комбинации по умолчанию приведены в таблице.
+Add `--tray` to the last command to start in the system tray. If the tray is unavailable, MoonShot opens its main window.
 
-| Действие | Сочетание |
+## Keyboard shortcuts
+
+| Action | Default shortcut |
 |---|---|
-| Захват области | Ctrl+Shift+F9 |
-| Захват экрана под курсором | Ctrl+Shift+F10 |
-| Повтор последней области | Ctrl+Shift+F11 |
-| Захват активного окна | Ctrl+Shift+F8 |
-| Включить или выключить буфер повтора | Ctrl+Shift+F5 |
-| Начать или остановить обычную запись | Ctrl+Shift+F6 |
-| Сохранить недавний фрагмент | Ctrl+Shift+F7 |
+| Toggle the replay buffer | `Ctrl+Shift+F5` |
+| Start or stop screen recording | `Ctrl+Shift+F6` |
+| Save a replay clip | `Ctrl+Shift+F7` |
+| Capture the active window | `Ctrl+Shift+F8` |
+| Capture a region | `Ctrl+Shift+F9` |
+| Capture the display under the pointer | `Ctrl+Shift+F10` |
+| Capture the last selected region again | `Ctrl+Shift+F11` |
 
-### Звук, повторы и монтаж
+Customize these shortcuts under **Settings → Hotkeys**.
 
-В рекордере **Звук рабочего стола** включён по умолчанию. Если видео
-воспроизводится через другое устройство, нажмите **Поиск** и выберите нужные
-наушники, динамики или HDMI-выход. Микрофон выбирается отдельно. Измените
-длительность повтора в разделе **Настройки → Запись**.
+## Recording and editing
 
-Включите буфер заранее, чтобы сохранить момент без непрерывного сохранения
-полного видео. Захват в буфер и обычная запись работают как два режима одного
-рекордера. Во время обычной записи тоже можно сохранить недавний фрагмент.
-Буфер использует завершённые двухсекундные сегменты, поэтому самый свежий
-незавершённый сегмент появится в следующем повторе.
+**Desktop audio** is on by default. MoonShot captures playback through WASAPI loopback and microphone input through DirectShow. If sound plays through a different device, click **Scan** and select the headphones, speakers, or HDMI output you are using. Choose the microphone separately.
 
-Откройте **Редактировать видео** в рекордере или истории. **Пробел** переключает
-воспроизведение, **I** и **O** отмечают границы, **S** разрезает фрагмент.
-Порядок фрагментов меняется перетаскиванием в списке. Экспорт создаёт новый MP4.
+**Instant replay** starts when you turn on the buffer. Set the clip length under **Settings → Recording**. The buffer saves completed two-second segments. You can also save a recent clip while a full recording is running or after it ends.
 
-## Хранение данных
+**Edit video** opens the editor from the recorder or capture history. Press **Space** to play or pause, **I** and **O** to set the in and out points, and **S** to split at the playhead. Drag sections in the export list to reorder them. Export creates a separate MP4 and leaves the original intact.
 
-MoonShot продолжает использовать прежние каталог данных `%LOCALAPPDATA%\MoonPixel`
-и хранилище настроек Qt `Moon/MoonPixel`. После обновления доступны существующая
-история, палитры и коллекции стикеров. Папки экспорта настраиваются отдельно.
+## Local data and upgrades
 
-Скриншот, экспорт которого пропущен, сохраняется в истории в PNG, если история
-включена. При отключении истории новые записи не добавляются. Очистка истории
-удаляет локальные копии и записи об экспортах. Экспортированные файлы удаляются
-только отдельным действием **Удалить** с подтверждением. Автоочистка сохраняет
-избранное, а лимит объёма применяется к остальным локальным копиям.
+MoonShot was previously called MoonPixel. It continues to use `%LOCALAPPDATA%\MoonPixel` and the existing Qt settings under `Moon/MoonPixel`, so capture history, preferences, palettes, and sticker collections remain available after an upgrade.
 
-## Сборка для Windows x64
+When history is enabled, MoonShot stores a local PNG if you skip exporting a screenshot. Clearing history removes its local copies and entries for exported files. To remove an exported file, select it and confirm **Delete**. Automatic cleanup keeps favorites, and the storage limit applies to the remaining local copies.
 
-Из корня проекта после создания окружения:
+## Build for Windows x64
+
+With the virtual environment already created, run these commands from the project folder. Use Inno Setup 6.3 or later and adjust the path to `ISCC.exe` if needed.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-build.txt
@@ -92,14 +72,6 @@ MoonShot продолжает использовать прежние катал
 & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer\MoonShot.iss
 ```
 
-Для последней команды нужен Inno Setup 6.3 или новее. Используйте путь к
-`ISCC.exe` из своей установки, если он отличается от примера. PyInstaller
-создаёт папку `dist\MoonShot`. Запускаемый файл `MoonShot.exe` использует
-DLL и ресурсы из этой папки. Установщик выводится в
-`dist\installer\MoonShot-Setup.exe`. Сборка и установщик создаются локально.
+PyInstaller creates `dist\MoonShot\MoonShot.exe` and its supporting files. Inno Setup creates `dist\installer\MoonShot-Setup.exe`.
 
-Перед установкой обновления завершите активную запись и выйдите из MoonShot
-через трей. Переименование сохраняет AppId предыдущего установщика. Удаление выполняется
-через настройки установленных приложений Windows и сохраняет пользовательские
-данные. Сведения о компонентах и исходниках для распространения приведены
-в [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Before upgrading an installed copy, finish any active recording and exit through the tray. The installer uses the same AppId as MoonPixel. Uninstalling through Windows Settings preserves user data. See [Third-party notices](THIRD_PARTY_NOTICES.md) for dependency licenses and distribution details.
